@@ -7,7 +7,7 @@ import math
 import matplotlib.pyplot as plt
 
 # Supply and circuit values
-SUPPLY_V = 230.0       # Effective mains voltage. Voltage is the electrical potential between two points. 
+SUPPLY_V = 230.0       # Effective Voltage, i.e. RMS Voltage. Voltage is the electrical potential between two points. 
                        # Take instantaneous voltage, square it, calculate mean over a period and then square root. 
                        # sqrt(mean((voltage*t)^2)))
 FREQUENCY = 50.0       # mains frequency, i.e. complete oscillations per second [Hz]
