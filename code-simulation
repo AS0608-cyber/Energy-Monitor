@@ -38,6 +38,7 @@ def load_state(time_s):
 
 def calculate_outlet_voltage_and_power(heater_on, motor_on):
     """Calculate outlet RMS voltage and appliance active power."""
+    global _max_kcl, _max_kvl
     omega = 2 * math.pi * FREQUENCY
 
     # Alternaiting Current impedance of each appliance branch
@@ -75,8 +76,8 @@ def calculate_outlet_voltage_and_power(heater_on, motor_on):
 
     kvl_error = abs(SUPPLY_V - v_grid - v_line - outlet_voltage)
 
-    print("KCL error:", kcl_error)
-    print("KVL error:", kvl_error)
+    _max_kcl = max(_max_kcl, kcl_error)
+    _max_kvl = max(_max_kvl, kvl_error)
 
     # Real part of complex power gives active power in watts
     power = (outlet_voltage * current.conjugate()).real
@@ -103,6 +104,8 @@ for step in range(number_of_steps):
 outlet_voltages.append(outlet_voltages[-1])
 
 print(f"Total energy used: {energy_wh[-1]:.3f} Wh")
+print(f"Worst KCL residual: {_max_kcl:.2e} V")
+print(f"Worst KVL residual: {_max_kvl:.2e} V")
 
 # Plot only the two requested quantities
 fig, axes = plt.subplots(2, 1, figsize=(9, 6), sharex=True)
