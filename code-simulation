@@ -123,5 +123,5 @@ axes[1].set_title("Cumulative energy consumption")
 axes[1].grid(True)
 
 fig.tight_layout()
-fig.savefig("simple_energy_monitor.png", dpi=150)
+fig.savefig("simple_energy_monitor.png", dpi=300)
 plt.show()
